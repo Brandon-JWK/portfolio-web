@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CheckoutPreview from "../../checkout-preview";
-import { checkoutRelease, projects } from "../../projects";
+import ProjectScreenshot from "../../project-screenshot";
+import { projects } from "../../projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,8 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  if (projectIndex < 0) notFound();
+
+  const project = projects[projectIndex];
+  const nextProject = projects[projectIndex + 1];
 
   return (
     <main className="shell case-study" id="main-content" tabIndex={-1}>
@@ -33,18 +36,27 @@ export default async function CaseStudy({ params }: Props) {
         <dl className="case-facts">
           <div><dt>Scope</dt><dd>{project.role}</dd></div>
           <div><dt>Tools</dt><dd>{project.tools}</dd></div>
+          <div><dt>Result</dt><dd>{project.outcome}</dd></div>
         </dl>
       </header>
-      {slug === "e-commerce-inventory" && <CheckoutPreview />}
+      <ProjectScreenshot image={project.image} title={project.title} />
       <div className="case-copy">
         <section aria-labelledby="problem"><h2 id="problem">The problem</h2><p>{project.problem}</p></section>
         <section aria-labelledby="decision"><h2 id="decision">Design decision</h2><p>{project.decision}</p></section>
         <section aria-labelledby="verification"><h2 id="verification">Verification</h2><p>{project.checks}</p></section>
         <section aria-labelledby="limits"><h2 id="limits">Scope and limits</h2><p>{project.limits}</p></section>
       </div>
-      {slug === "e-commerce-inventory" && (
-        <a className="primary-link" href={checkoutRelease}>View the GitHub release <span aria-hidden="true">↗</span></a>
+      {project.release && (
+        <a className="primary-link" href={project.release}>View the GitHub release <span aria-hidden="true">↗</span></a>
       )}
+      <nav className="case-nav" aria-label="Browse case studies">
+        <Link className="back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</Link>
+        {nextProject && (
+          <Link className="inline-link" href={`/projects/${nextProject.slug}`}>
+            Next project <span className="case-nav-title">{nextProject.title}</span> <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </nav>
     </main>
   );
 }
