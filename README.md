@@ -1,6 +1,6 @@
 # Brandon Kwan · Portfolio
 
-A Next.js site with five software and analytics case studies. Project notes cover the problem, scope, design decision, verification and limits. The inventory case study includes a checkout screenshot with fictional data.
+A Next.js site with five software and analytics case studies, a toolkit, and links to public work. Each case study explains the problem, design decision, result, and limits, with an expandable screenshot that uses fictional or synthetic records.
 
 ## Run locally
 
@@ -11,7 +11,11 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Use `npm run lint` and `npm run build` before publishing. The case studies are generated at build time and can be opened directly.
+Open [localhost:3000](http://localhost:3000). Run `npm run lint`, `npm run build`, and `npm run typecheck` before publishing.
+
+## Add a project
+
+Place a reviewed screenshot in `public/images` and add an entry to `src/app/projects.ts` with its scope, result, checks, limits, and screenshot dimensions, caption, and alt text. The entry appears in the gallery and generates its own case-study page at build time. Add the release URL when the project has a public release.
 
 ## Deployment
 

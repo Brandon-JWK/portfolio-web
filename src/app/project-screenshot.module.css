@@ -65,7 +65,9 @@
 .content img {
   width: 100%;
   height: auto;
+  max-height: max(10rem, calc(91dvh - 9rem));
   border-radius: 0.375rem;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {
