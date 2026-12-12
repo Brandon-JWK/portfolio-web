@@ -1,7 +1,5 @@
-export default function Page() {
-    return <div>
-        <p>
-            This is my home page
-        </p>
-    </div>
+import { redirect } from "next/navigation";
+
+export default function LegacyPage() {
+  redirect("/");
 }

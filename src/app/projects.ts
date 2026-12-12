@@ -1,0 +1,84 @@
+export type Project = {
+  slug: string;
+  title: string;
+  area: string;
+  role: string;
+  tools: string;
+  summary: string;
+  outcome: string;
+  problem: string;
+  decision: string;
+  checks: string;
+  limits: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "financial-risk",
+    title: "Financial Risk & Scenario Analytics",
+    area: "Financial analytics",
+    role: "Independent educational project",
+    tools: "Python · PostgreSQL · Tableau · Power BI",
+    summary: "Compare how changes in revenue and borrowing rates affect pre-tax profit across a fictional portfolio.",
+    outcome: "Two calculation paths reconcile the same 36 company-months.",
+    problem: "A dashboard can present a number convincingly even when the calculation behind it is wrong. This project uses fictional company financials to make scenario assumptions and results easy to check.",
+    decision: "Python calculates each scenario with Decimal and PostgreSQL independently calculates it with numeric values. The export is reconciled before it feeds the browser and BI reports. A single calculation would have been simpler, but it would have provided less evidence that the model behaved as intended.",
+    checks: "The baseline and three scenarios cover 36 company-months. The checks compare the independent results row by row and verify that the reports use the same saved snapshot.",
+    limits: "The model is an educational simulation. The companies are fictional, and the results depend on the revenue and rate assumptions supplied to the model.",
+  },
+  {
+    slug: "expense-management",
+    title: "Expense Management Web App",
+    area: "Budgeting and data",
+    role: "School group project followed by a portfolio revamp",
+    tools: "JavaScript · Express · Prisma · Playwright",
+    summary: "Track SGD spending, see what remains in a budget, and open the transactions behind a total.",
+    outcome: "A budget can be traced to its individual expenses.",
+    problem: "A budget balance is easier to understand when you can see exactly which expenses count towards it. The portfolio revamp focused on budgets, categories, and the expense list.",
+    decision: "The budget cards and their transaction drill-down use the same calculations and date rules. An offline demo lets someone try the core flow with fictional data before setting up an account.",
+    checks: "Browser checks covered dated transactions, budget boundaries, and consistency between the summary and the transactions that contributed to it.",
+    limits: "The follow-up covers a subset of the original product. The demo records are fictional, and its amount totals are illustrative.",
+  },
+  {
+    slug: "silver-care",
+    title: "Silver Care",
+    area: "Java web application",
+    role: "Two-person school project followed by a portfolio revamp",
+    tools: "Java 21 · JSP · Tomcat · MySQL",
+    summary: "Make cart, checkout, and booking confirmation easier to follow for clients booking a visit.",
+    outcome: "Repeat Pay Later requests preserve a single confirmed booking.",
+    problem: "Clients need to know what they will pay, whether a visit has been booked, and how to recover if their details cannot be saved.",
+    decision: "The cart, checkout, and confirmation share a visual hierarchy. The Pay Later flow keeps the stored price and booking state together in one transaction and uses the existing order result when a confirmation is retried.",
+    checks: "The isolated run covered invalid input, storage failure, retry, and booking totals. Browser checks used fictional records to compare the booking flow across viewport widths.",
+    limits: "The rehearsal covered the Pay Later path with fictional records. Live card payments were outside its scope.",
+  },
+  {
+    slug: "e-commerce-inventory",
+    title: "E-Commerce & Inventory Management",
+    area: "Database systems",
+    role: "Database Systems school project followed by a portfolio revamp",
+    tools: "Express · Prisma · PostgreSQL",
+    summary: "Make checkout report which products were ordered and which are still in the cart.",
+    outcome: "Two shoppers competing for the last unit produce one order line.",
+    problem: "The original checkout could place some lines and leave the rest in the cart, while the app presented a generic success message. Shoppers needed a confirmation they could reconcile with the order and remaining cart.",
+    decision: "The revamp reads the order result returned by PostgreSQL and keeps the shopper on a summary that shows how to recover. Checkout requests for the same cart are serialized before deducting stock. Keeping partial fulfilment preserves the school project's shopping flow.",
+    checks: "Tests compared the response and saved database rows for a mixed cart, a retry that placed nothing, two buyers competing for the last unit, and repeat submissions from one cart. Edge checked checkout at five widths.",
+    limits: "The tests used fictional stock in an isolated database. They cover checkout and its inventory effects, including the last available unit.",
+  },
+  {
+    slug: "library-management",
+    title: "Intelligent Library Management",
+    area: "Desktop software",
+    role: "Java school project followed by a portfolio revamp",
+    tools: "Java 21 · Swing · Local text files",
+    summary: "Use one catalogue matching rule for search, availability, duplicate checks, and deletion.",
+    outcome: "A single lookup rule survives saving and reopening the catalogue.",
+    problem: "The library originally used different matching rules for an interactive search and a file lookup. Two spellings could resolve to the same entry during search and still be treated as separate when added.",
+    decision: "The follow-up gives search, duplicate detection, availability, and deletion the same comparison. It keeps the original array structure and preserves the recorded identifier spelling in saved files.",
+    checks: "Ten checks with fictional books covered missing matches, duplicate rejection, availability changes, saving and reopening the catalogue, and deletion.",
+    limits: "Lookup still scans the array in order. Existing imports with ambiguous duplicate entries need reconciliation before changing their loan records.",
+  },
+];
+
+export const checkoutRelease = "https://github.com/Brandon-JWK/dbs-assignment-Brandon-JWK/releases/tag/v1.0.0";
+export const githubProfile = "https://github.com/Brandon-JWK";
