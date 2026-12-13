@@ -51,7 +51,7 @@ export const projects: Project[] = [
     },
     source: {
       repository: "https://github.com/Brandon-JWK/financial-risk-analytics",
-      release: "https://github.com/Brandon-JWK/financial-risk-analytics/releases/tag/v1.6.2",
+      release: "https://github.com/Brandon-JWK/financial-risk-analytics/releases/latest",
     },
   },
   {
