@@ -15,7 +15,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run lint`, `npm run build
 
 ## Add a project
 
-Place a reviewed screenshot in `public/images` and add an entry to `src/app/projects.ts` with its scope, result, checks, limits, and screenshot dimensions, caption, and alt text. The entry appears in the gallery and generates its own case-study page at build time. Add the release URL when the project has a public release.
+Place a reviewed screenshot in `public/images` and add an entry to `src/app/projects.ts` with its scope, result, checks, limits, and screenshot dimensions, caption, and alt text. The entry appears in the gallery and generates its own case-study page at build time. For a public repository, add its URL to `source.repository` and its release URL to `source.release` when available. Leave `source` empty for a private repository.
 
 ## Deployment
 

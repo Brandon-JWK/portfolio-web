@@ -19,7 +19,10 @@ export type Project = {
   checks: string;
   limits: string;
   image: ProjectImage;
-  release?: string;
+  source?: {
+    repository: string;
+    release?: string;
+  };
 };
 
 export const projects: Project[] = [
@@ -42,6 +45,10 @@ export const projects: Project[] = [
       alt: "Financial dashboard comparing baseline profit to a combined revenue and borrowing rate scenario.",
       caption: "The combined scenario compares pre-tax profit and interest expense against a baseline using synthetic company data.",
     },
+    source: {
+      repository: "https://github.com/Brandon-JWK/financial-risk-analytics",
+      release: "https://github.com/Brandon-JWK/financial-risk-analytics/releases/tag/dashboard-update-v1.5",
+    },
   },
   {
     slug: "expense-management",
@@ -61,6 +68,10 @@ export const projects: Project[] = [
       height: 2040,
       alt: "Expense overview with SGD totals, a spending category breakdown, and a budget summary.",
       caption: "The demo overview brings together spend by category, recent transactions, and the remaining budget using fictional expenses.",
+    },
+    source: {
+      repository: "https://github.com/Brandon-JWK/expense-management-web-app",
+      release: "https://github.com/Brandon-JWK/expense-management-web-app/releases/tag/v1.1.0",
     },
   },
   {
@@ -82,6 +93,10 @@ export const projects: Project[] = [
       alt: "Silver Care checkout showing the appointment form and an itemised home-visit fee.",
       caption: "The checkout pairs appointment details with an itemised fee so a client can review the total before booking.",
     },
+    source: {
+      repository: "https://github.com/Brandon-JWK/silver-care",
+      release: "https://github.com/Brandon-JWK/silver-care/releases/tag/v1.2.0",
+    },
   },
   {
     slug: "e-commerce-inventory",
@@ -102,7 +117,10 @@ export const projects: Project[] = [
       alt: "Inventory checkout with an estimated cart total of $74 and a Place order button.",
       caption: "Checkout shows an estimated total and explains that stock will be checked when the order is submitted.",
     },
-    release: "https://github.com/Brandon-JWK/dbs-assignment-Brandon-JWK/releases/tag/v1.0.0",
+    source: {
+      repository: "https://github.com/Brandon-JWK/dbs-assignment-Brandon-JWK",
+      release: "https://github.com/Brandon-JWK/dbs-assignment-Brandon-JWK/releases/tag/v1.0.0",
+    },
   },
   {
     slug: "library-management",

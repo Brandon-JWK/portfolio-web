@@ -46,9 +46,19 @@ export default async function CaseStudy({ params }: Props) {
         <section aria-labelledby="verification"><h2 id="verification">Verification</h2><p>{project.checks}</p></section>
         <section aria-labelledby="limits"><h2 id="limits">Scope and limits</h2><p>{project.limits}</p></section>
       </div>
-      {project.release && (
-        <a className="primary-link" href={project.release}>View the GitHub release <span aria-hidden="true">↗</span></a>
-      )}
+      <section className="case-links" aria-labelledby="project-links">
+        <h2 id="project-links">Project links</h2>
+        {project.source ? (
+          <div className="case-link-actions">
+            <a className="primary-link" href={project.source.repository}>View GitHub repository <span aria-hidden="true">↗</span></a>
+            {project.source.release && (
+              <a className="inline-link" href={project.source.release}>View GitHub release <span aria-hidden="true">↗</span></a>
+            )}
+          </div>
+        ) : (
+          <p>The GitHub repository is private.</p>
+        )}
+      </section>
       <nav className="case-nav" aria-label="Browse case studies">
         <Link className="back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</Link>
         {nextProject && (
