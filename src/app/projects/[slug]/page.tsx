@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProjectScreenshot from "../../project-screenshot";
@@ -26,7 +25,6 @@ export default async function CaseStudy({ params }: Props) {
 
   const project = projects[projectIndex];
   const nextProject = projects[projectIndex + 1];
-  const verificationImage = project.verificationImage;
 
   return (
     <main className="shell case-study" id="main-content" tabIndex={-1}>
@@ -50,20 +48,15 @@ export default async function CaseStudy({ params }: Props) {
           <h2 id="verification">Verification</h2>
           <p>{project.checks}</p>
           {project.verificationExample && <p>{project.verificationExample}</p>}
-          {verificationImage && (
-            <figure className="verification-image">
-              <Image
-                src={verificationImage.src}
-                width={verificationImage.width}
-                height={verificationImage.height}
-                alt={verificationImage.alt}
-                unoptimized
-              />
-              <figcaption>{verificationImage.caption}</figcaption>
-            </figure>
-          )}
         </section>
         <section aria-labelledby="limits"><h2 id="limits">Scope and limits</h2><p>{project.limits}</p></section>
+        {project.verificationImages?.length ? (
+          <div className="verification-gallery" role="group" aria-label="Desktop report screenshots">
+            {project.verificationImages.map((image) => (
+              <ProjectScreenshot key={image.src} image={image} title={image.title} />
+            ))}
+          </div>
+        ) : null}
       </div>
       <section className="case-links" aria-labelledby="project-links">
         <h2 id="project-links">Project links</h2>

@@ -33,6 +33,7 @@ export default function ProjectScreenshot({ image, title }: Props) {
           ref={opener}
           onClick={openScreenshot}
           aria-haspopup="dialog"
+          aria-label={`Expand screenshot of ${title}`}
           className="inline-link"
         >
           Expand screenshot <span aria-hidden="true">⤢</span>

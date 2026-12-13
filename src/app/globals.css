@@ -818,21 +818,12 @@ p {
   margin-top: 0.875rem;
 }
 
-.verification-image {
-  margin: 1rem 0 0;
-}
-
-.verification-image img {
-  max-width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 0.625rem;
-}
-
-.verification-image figcaption {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
+.verification-gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+  align-items: start;
 }
 
 .case-links {
@@ -927,7 +918,8 @@ p {
   .project-lead .project,
   .toolkit-list,
   .case-facts,
-  .case-copy {
+  .case-copy,
+  .verification-gallery {
     grid-template-columns: minmax(0, 1fr);
   }
 
