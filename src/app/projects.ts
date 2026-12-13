@@ -45,13 +45,13 @@ export const projects: Project[] = [
     image: {
       src: "/images/financial-risk.png",
       width: 2880,
-      height: 1780,
-      alt: "Financial dashboard comparing baseline profit to a combined revenue and borrowing rate scenario.",
-      caption: "The combined scenario compares pre-tax profit and interest expense against a baseline using synthetic company data.",
+      height: 2308,
+      alt: "Financial dashboard showing baseline and combined-shock profit totals, a monthly trend chart, and a scenario comparison.",
+      caption: "The v1.6.2 browser dashboard shows how the combined revenue and rate shock changes pre-tax profit in the synthetic portfolio.",
     },
     source: {
       repository: "https://github.com/Brandon-JWK/financial-risk-analytics",
-      release: "https://github.com/Brandon-JWK/financial-risk-analytics/releases/tag/dashboard-update-v1.5",
+      release: "https://github.com/Brandon-JWK/financial-risk-analytics/releases/tag/v1.6.2",
     },
   },
   {
