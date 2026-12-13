@@ -19,6 +19,7 @@ export type Project = {
   decision: string;
   checks: string;
   verificationExample?: string;
+  verificationImage?: ProjectImage;
   limits: string;
   image: ProjectImage;
   source?: {
@@ -41,6 +42,13 @@ export const projects: Project[] = [
     decision: "Python calculates each scenario with Decimal and PostgreSQL independently calculates it with numeric values. The export is reconciled before it feeds the browser and BI reports. A single calculation would have been simpler, but it would have provided less evidence that the model behaved as intended.",
     checks: "The baseline and three scenarios cover 36 company-months. The checks compare the independent results row by row and verify that the reports use the same saved snapshot.",
     verificationExample: "For Fictional A in June 2025, the combined scenario produces a pre-tax loss of S$6,311.61. The Tableau dashboard and PostgreSQL export agree on that result.",
+    verificationImage: {
+      src: "/images/financial-risk-tableau.png",
+      width: 384,
+      height: 384,
+      alt: "Tableau preview showing the monthly profit trend and part of the profit change comparisons.",
+      caption: "Tableau Desktop preview from the repaired v1.6.3 workbook.",
+    },
     limits: "The model is an educational simulation. The companies are fictional, and the results depend on the revenue and rate assumptions supplied to the model.",
     image: {
       src: "/images/financial-risk.png",
