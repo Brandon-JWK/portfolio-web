@@ -565,6 +565,66 @@ p {
   color: var(--muted);
 }
 
+.background-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.background-panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.background-panel h4 {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.background-panel p,
+.experience-role time {
+  color: var(--muted);
+}
+
+.background-panel .background-organisation {
+  margin-block: 0.2rem 0.4rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+.experience-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.experience-list li + li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.experience-role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+}
+
+.experience-role time {
+  font-size: 0.875rem;
+}
+
 .toolkit-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -589,6 +649,10 @@ p {
 
 .toolkit-card p {
   color: var(--muted);
+}
+
+.toolkit-card .inline-link {
+  font-size: 0.9375rem;
 }
 
 .tool-list {
@@ -692,6 +756,12 @@ p {
   color: #dce9fa;
 }
 
+.case-contribution {
+  max-width: 70ch;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
 .preview {
   margin: 0;
 }
@@ -742,6 +812,10 @@ p {
 .case-copy p {
   max-width: 62ch;
   color: var(--muted);
+}
+
+.case-copy p + p {
+  margin-top: 0.875rem;
 }
 
 .case-links {
@@ -831,6 +905,7 @@ p {
 
   .hero-inner,
   .about-inner,
+  .background-grid,
   .project-list,
   .project-lead .project,
   .toolkit-list,

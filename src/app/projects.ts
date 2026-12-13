@@ -12,11 +12,13 @@ export type Project = {
   area: string;
   role: string;
   tools: string;
+  contribution?: string;
   summary: string;
   outcome: string;
   problem: string;
   decision: string;
   checks: string;
+  verificationExample?: string;
   limits: string;
   image: ProjectImage;
   source?: {
@@ -32,11 +34,13 @@ export const projects: Project[] = [
     area: "Financial analytics",
     role: "Independent educational project",
     tools: "Python · PostgreSQL · Tableau · Power BI",
+    contribution: "I built this independent educational project with Codex assistance.",
     summary: "Compare how changes in revenue and borrowing rates affect pre-tax profit across a fictional portfolio.",
     outcome: "Two calculation paths reconcile the same 36 company-months.",
     problem: "A dashboard can present a number convincingly even when the calculation behind it is wrong. This project uses fictional company financials to make scenario assumptions and results easy to check.",
     decision: "Python calculates each scenario with Decimal and PostgreSQL independently calculates it with numeric values. The export is reconciled before it feeds the browser and BI reports. A single calculation would have been simpler, but it would have provided less evidence that the model behaved as intended.",
     checks: "The baseline and three scenarios cover 36 company-months. The checks compare the independent results row by row and verify that the reports use the same saved snapshot.",
+    verificationExample: "For Fictional A in June 2025, the combined scenario produces a pre-tax loss of S$6,311.61. The Tableau dashboard and PostgreSQL export agree on that result.",
     limits: "The model is an educational simulation. The companies are fictional, and the results depend on the revenue and rate assumptions supplied to the model.",
     image: {
       src: "/images/financial-risk.png",
@@ -56,6 +60,7 @@ export const projects: Project[] = [
     area: "Budgeting and data",
     role: "School group project followed by a portfolio revamp",
     tools: "JavaScript · Express · Prisma · Playwright",
+    contribution: "My contributions to the group project included budget calculations and screens, category rules, and automated checks. I worked on some files with teammates.",
     summary: "Track SGD spending, see what remains in a budget, and open the transactions behind a total.",
     outcome: "A budget can be traced to its individual expenses.",
     problem: "A budget balance is easier to understand when you can see exactly which expenses count towards it. The portfolio revamp focused on budgets, categories, and the expense list.",
@@ -80,6 +85,7 @@ export const projects: Project[] = [
     area: "Java web application",
     role: "Two-person school project followed by a portfolio revamp",
     tools: "Java 21 · JSP · Tomcat · MySQL",
+    contribution: "In the two-person coursework project, I contributed changes to the cart, checkout, promotions, and admin views.",
     summary: "Make cart, checkout, and booking confirmation easier to follow for clients booking a visit.",
     outcome: "Repeat Pay Later requests preserve a single confirmed booking.",
     problem: "Clients need to know what they will pay, whether a visit has been booked, and how to recover if their details cannot be saved.",

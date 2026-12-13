@@ -8,16 +8,32 @@ const toolkit = [
     title: "Data & analytics",
     description: "Model scenarios in Python and SQL, reconcile the results, and present them in Tableau or Power BI.",
     tools: ["Python", "PostgreSQL", "Tableau", "Power BI"],
+    project: { href: "/projects/financial-risk", label: "See the scenario dashboard" },
   },
   {
     title: "Application development",
     description: "Build web and desktop workflows, from an expense dashboard to a Java booking flow and a library catalogue.",
     tools: ["JavaScript", "Express", "Prisma", "Java", "JSP", "Swing"],
+    project: { href: "/projects/silver-care", label: "See the booking flow" },
   },
   {
     title: "Testing & delivery",
     description: "Use fictional fixtures to check edge cases and capture evidence others can reproduce.",
     tools: ["Playwright", "Git", "Next.js"],
+    project: { href: "/projects/e-commerce-inventory#verification", label: "See the checkout checks" },
+  },
+];
+
+const experience = [
+  {
+    role: "Tech & Business Operations Intern",
+    organisation: "Monetary Authority of Singapore",
+    summary: "Worked on reporting dashboards and investigated discrepancies between datasets.",
+  },
+  {
+    role: "Business Analyst Intern",
+    organisation: "Accenture",
+    summary: "Mapped user journeys and documented requirements for a public-sector web portal redevelopment.",
   },
 ];
 
@@ -32,7 +48,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="category">Software development &amp; analytics</p>
             <h1 id="intro">Brandon <span>Kwan</span></h1>
-            <p className="hero-intro">I build apps and data tools that help people trace a result, understand what changed, and decide what to do next.</p>
+            <p className="hero-intro">I build and test software for financial analysis, budgeting, and everyday workflows.</p>
             <p className="hero-education">Information Technology at Singapore Polytechnic</p>
             <div className="hero-actions">
               <Link className="primary-link" href="#projects">Explore my projects <span aria-hidden="true">↓</span></Link>
@@ -89,14 +105,42 @@ export default function Home() {
       </section>
 
       <section className="about section" id="about" aria-labelledby="about-title" tabIndex={-1}>
-        <div className="shell about-inner" data-reveal>
-          <div>
-            <h2 id="about-title">About me</h2>
-            <p className="about-lead">I’m interested in how software, analytics, and applied AI can make everyday decisions easier to explain.</p>
+        <div className="shell">
+          <div className="about-inner" data-reveal>
+            <div>
+              <h2 id="about-title">About me</h2>
+              <p className="about-lead">I like figuring out why a number changed and making the answer clear to the people who use it.</p>
+            </div>
+            <div className="about-copy">
+              <p>My internships in business analysis and operations drew me towards data analytics, automation, and financial technology. I enjoy understanding how a process works, building something that helps, and checking whether the result makes sense.</p>
+              <p>In my financial scenario project, I applied that approach by checking each result with two independent calculations before it reached the dashboard. I’m also building my skills in data engineering and applied AI.</p>
+            </div>
           </div>
-          <div className="about-copy">
-            <p>I study Information Technology at Singapore Polytechnic. My projects bring together application development and data work, from building a booking flow to reconciling two independent financial calculations.</p>
-            <p>I like to follow a result all the way back to its source and test what happens when the inputs change. That can mean tracing an expense into a budget or checking which items a cart actually reserved.</p>
+          <div className="background-grid">
+            <section className="background-panel" aria-labelledby="experience-title" data-reveal>
+              <h3 id="experience-title">Experience</h3>
+              <ol className="experience-list">
+                {experience.map((entry) => (
+                  <li key={entry.organisation}>
+                    <div className="experience-role">
+                      <h4>{entry.role}</h4>
+                      <time dateTime="2026">2026</time>
+                    </div>
+                    <p className="background-organisation">{entry.organisation}</p>
+                    <p>{entry.summary}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section className="background-panel" aria-labelledby="education-title" data-reveal>
+              <h3 id="education-title">Education</h3>
+              <div>
+                <h4>Diploma in Information Technology</h4>
+                <p className="background-organisation">Singapore Polytechnic</p>
+                <p>In progress</p>
+              </div>
+              <p>Outside coursework, I’ve taken part in Sanda as a co-curricular activity.</p>
+            </section>
           </div>
         </div>
       </section>
@@ -113,6 +157,9 @@ export default function Home() {
               <ul className="tool-list" aria-label={`${group.title} tools`}>
                 {group.tools.map((tool) => <li key={tool}>{tool}</li>)}
               </ul>
+              <Link className="inline-link" href={group.project.href}>
+                {group.project.label} <span aria-hidden="true">↗</span>
+              </Link>
             </li>
           ))}
         </ul>

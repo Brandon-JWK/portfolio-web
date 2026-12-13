@@ -38,12 +38,17 @@ export default async function CaseStudy({ params }: Props) {
           <div><dt>Tools</dt><dd>{project.tools}</dd></div>
           <div><dt>Result</dt><dd>{project.outcome}</dd></div>
         </dl>
+        {project.contribution && <p className="case-contribution">{project.contribution}</p>}
       </header>
       <ProjectScreenshot image={project.image} title={project.title} />
       <div className="case-copy">
         <section aria-labelledby="problem"><h2 id="problem">The problem</h2><p>{project.problem}</p></section>
         <section aria-labelledby="decision"><h2 id="decision">Design decision</h2><p>{project.decision}</p></section>
-        <section aria-labelledby="verification"><h2 id="verification">Verification</h2><p>{project.checks}</p></section>
+        <section aria-labelledby="verification">
+          <h2 id="verification">Verification</h2>
+          <p>{project.checks}</p>
+          {project.verificationExample && <p>{project.verificationExample}</p>}
+        </section>
         <section aria-labelledby="limits"><h2 id="limits">Scope and limits</h2><p>{project.limits}</p></section>
       </div>
       <section className="case-links" aria-labelledby="project-links">
