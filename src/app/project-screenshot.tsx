@@ -36,7 +36,7 @@ export default function ProjectScreenshot({ image, title }: Props) {
           aria-label={`Expand screenshot of ${title}`}
           className="inline-link"
         >
-          Expand screenshot <span aria-hidden="true">⤢</span>
+          Expand screenshot <span className="action-arrow" aria-hidden="true">⤢</span>
         </a>
       </figcaption>
       <dialog
@@ -53,7 +53,9 @@ export default function ProjectScreenshot({ image, title }: Props) {
             <h2 id={label}>{title}</h2>
             <button type="button" onClick={() => dialog.current?.close()}>Close</button>
           </header>
-          <a href={image.src} className="inline-link">Open original image <span aria-hidden="true">↗</span></a>
+          <a href={image.src} className="inline-link">
+            Open original image <span className="action-arrow" aria-hidden="true">↗</span>
+          </a>
           <Image src={image.src} width={image.width} height={image.height} alt={image.alt} unoptimized />
         </div>
       </dialog>

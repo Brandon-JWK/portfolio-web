@@ -30,7 +30,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="site-footer">
           <div className="shell footer-inner">
             <span>Brandon Kwan</span>
-            <Link href="/#top" className="inline-link">Back to top <span aria-hidden="true">↑</span></Link>
+            <Link href="/#top" className="inline-link">
+              Back to top <span className="action-arrow" data-direction="up" aria-hidden="true">↑</span>
+            </Link>
           </div>
         </footer>
       </body>

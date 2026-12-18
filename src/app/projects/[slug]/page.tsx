@@ -28,7 +28,9 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <main className="shell case-study" id="main-content" tabIndex={-1}>
-      <Link href="/#projects" className="back-link"><span aria-hidden="true">←</span> All projects</Link>
+      <Link href="/#projects" className="back-link">
+        <span className="action-arrow" data-direction="left" aria-hidden="true">←</span> All projects
+      </Link>
       <header className="case-heading">
         <p className="category">{project.area}</p>
         <h1>{project.title}</h1>
@@ -62,9 +64,13 @@ export default async function CaseStudy({ params }: Props) {
         <h2 id="project-links">Project links</h2>
         {project.source ? (
           <div className="case-link-actions">
-            <a className="primary-link" href={project.source.repository}>View GitHub repository <span aria-hidden="true">↗</span></a>
+            <a className="primary-link" href={project.source.repository}>
+              View GitHub repository <span className="action-arrow" aria-hidden="true">↗</span>
+            </a>
             {project.source.release && (
-              <a className="inline-link" href={project.source.release}>View GitHub release <span aria-hidden="true">↗</span></a>
+              <a className="inline-link" href={project.source.release}>
+                View GitHub release <span className="action-arrow" aria-hidden="true">↗</span>
+              </a>
             )}
           </div>
         ) : (
@@ -72,10 +78,12 @@ export default async function CaseStudy({ params }: Props) {
         )}
       </section>
       <nav className="case-nav" aria-label="Browse case studies">
-        <Link className="back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</Link>
+        <Link className="back-link" href="/#projects">
+          <span className="action-arrow" data-direction="left" aria-hidden="true">←</span> All projects
+        </Link>
         {nextProject && (
           <Link className="inline-link" href={`/projects/${nextProject.slug}`}>
-            Next project <span className="case-nav-title">{nextProject.title}</span> <span aria-hidden="true">→</span>
+            Next project <span className="case-nav-title">{nextProject.title}</span> <span className="action-arrow" data-direction="right" aria-hidden="true">→</span>
           </Link>
         )}
       </nav>

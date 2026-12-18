@@ -51,13 +51,19 @@ export default function Home() {
             <p className="hero-intro">I build and test software for financial analysis, budgeting, and everyday workflows.</p>
             <p className="hero-education">Information Technology at Singapore Polytechnic</p>
             <div className="hero-actions">
-              <Link className="primary-link" href="#projects">Explore my projects <span aria-hidden="true">↓</span></Link>
-              <a className="inline-link" href={githubProfile}>GitHub <span aria-hidden="true">↗</span></a>
+              <Link className="primary-link" href="#projects">
+                Explore my projects <span className="action-arrow" data-direction="down" aria-hidden="true">↓</span>
+              </Link>
+              <a className="inline-link" href={githubProfile}>GitHub <span className="action-arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <figure className="hero-preview">
             <Link className="hero-frame" href={`/projects/${featured.slug}`} aria-label={`Read ${featured.title}`}>
-              <div className="hero-frame-bar"><span aria-hidden="true" /><span>Scenario dashboard</span><span aria-hidden="true">↗</span></div>
+              <div className="hero-frame-bar">
+                <span aria-hidden="true" />
+                <span>Scenario dashboard</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
+              </div>
               <Image
                 src={featured.image.src}
                 width={featured.image.width}
@@ -96,7 +102,7 @@ export default function Home() {
                   <p className="project-role">{project.role}</p>
                   <p className="project-summary">{project.summary}</p>
                   <p className="project-outcome">{project.outcome}</p>
-                  <span className="project-cta" aria-hidden="true">Read case study <span>↗</span></span>
+                  <span className="project-cta" aria-hidden="true">Read case study <span className="action-arrow">↗</span></span>
                 </div>
               </article>
             </li>
@@ -158,7 +164,7 @@ export default function Home() {
                 {group.tools.map((tool) => <li key={tool}>{tool}</li>)}
               </ul>
               <Link className="inline-link" href={group.project.href}>
-                {group.project.label} <span aria-hidden="true">↗</span>
+                {group.project.label} <span className="action-arrow" aria-hidden="true">↗</span>
               </Link>
             </li>
           ))}
@@ -171,7 +177,7 @@ export default function Home() {
             <h2 id="connect-title">Let’s connect.</h2>
             <p>Find my public projects and follow my work on GitHub.</p>
           </div>
-          <a className="primary-link" href={githubProfile}>Visit GitHub <span aria-hidden="true">↗</span></a>
+          <a className="primary-link" href={githubProfile}>Visit GitHub <span className="action-arrow" aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
